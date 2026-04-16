@@ -26,19 +26,19 @@
       min-height:100vh;
     }
     .wrap{
-      max-width:900px;
+      max-width:980px;
       margin:0 auto;
       padding:20px 16px 40px;
     }
     .topbar{
       display:flex;
       justify-content:space-between;
-      align-items:center;
+      align-items:flex-start;
       gap:12px;
       margin-bottom:20px;
     }
     h1{
-      font-size:1.6rem;
+      font-size:1.7rem;
       margin:0;
     }
     .sub{
@@ -69,7 +69,7 @@
     .view{display:none}
     .view.active{display:block}
     .card{
-      background:rgba(17,24,39,.9);
+      background:rgba(17,24,39,.92);
       border:1px solid var(--border);
       border-radius:18px;
       padding:18px;
@@ -93,11 +93,17 @@
       display:flex;
       flex-direction:column;
       gap:4px;
+      flex:1;
     }
-    .name{font-weight:600}
+    .name{font-weight:700}
     .meta{font-size:.85rem;color:var(--muted)}
+    .dose{
+      font-size:.85rem;
+      color:#cbd5e1;
+    }
     input[type="checkbox"]{
       width:22px;height:22px;accent-color:var(--accent);cursor:pointer;
+      flex-shrink:0;
     }
     .actions{
       display:flex;
@@ -175,18 +181,28 @@
       font-size:.9rem;
     }
     .legend span{display:flex;align-items:center;gap:6px}
-    .hint{
+    .hint, .note{
       background:#0b1220;
       border:1px dashed #334155;
       color:var(--muted);
       border-radius:14px;
       padding:12px;
       margin-top:14px;
-      line-height:1.45;
+      line-height:1.5;
     }
+    .two-col{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+    ul{margin:10px 0 0 18px;padding:0}
+    li{margin:6px 0}
     .install{
       font-size:.9rem;
       color:var(--muted);
+    }
+    @media (max-width:760px){
+      .two-col{grid-template-columns:1fr}
     }
     @media (max-width:600px){
       .wrap{padding:16px 12px 28px}
@@ -200,7 +216,7 @@
     <div class="topbar">
       <div>
         <h1>Supplement Tracker</h1>
-        <div class="sub">Tägliche Checkliste + Kalender-Tracking</div>
+        <div class="sub">Checkliste, Dosierungen und Kalender-Tracking</div>
       </div>
       <div class="install">PWA-fähig</div>
     </div>
@@ -208,6 +224,7 @@
     <div class="tabs">
       <button class="tab active" data-tab="today">Heute</button>
       <button class="tab" data-tab="calendar">Kalender</button>
+      <button class="tab" data-tab="guide">Guide</button>
     </div>
 
     <section id="today" class="view active">
@@ -232,7 +249,7 @@
         </div>
 
         <div class="hint">
-          Morning Drink separat mitdenken: Wasser + 5 g Creatin + Prise Salz + Zerup.
+          Morning Drink separat mitdenken: 300–500 ml Wasser + 5 g Creatin + kleine Prise Salz + Zerup.
         </div>
       </div>
     </section>
@@ -252,6 +269,37 @@
           <span><i class="dot good"></i> gut (7–9)</span>
           <span><i class="dot mid"></i> ok (4–6)</span>
           <span><i class="dot bad"></i> wenig / nichts (0–3)</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide" class="view">
+      <div class="two-col">
+        <div class="card">
+          <h2 class="section-title">Einnahme-Anleitung</h2>
+          <ul>
+            <li>Morgens alles zusammen mit Frühstück: Omega-3, D3+K2, Q10, Creatin, Kollagen, B12/Folat an den vorgesehenen Tagen.</li>
+            <li>Fettlösliche Stoffe immer mit Mahlzeit: Omega-3, D3+K2 und Q10.</li>
+            <li>Abends 30–60 Minuten vor dem Schlafen: Magnesium + Glycin. L-Theanin nur bei Bedarf.</li>
+            <li>Kreatin täglich konstant, Timing egal. Morgens ist am einfachsten.</li>
+            <li>Kollagen ideal zusammen mit Vitamin C oder einer Vitamin-C-haltigen Mahlzeit.</li>
+          </ul>
+          <div class="note">
+            B12 + Folat: nur 2–3x pro Woche abhaken, nicht täglich nötig.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">Optional sinnvoll</h2>
+          <ul>
+            <li><strong>Vitamin-C-Quelle</strong> zum Kollagen: z. B. Kiwi, Orange oder Beeren.</li>
+            <li><strong>Daily Note-Feld</strong> könnte man in einer nächsten Version ergänzen: Schlaf, Schmerzen, Herzgefühl, Stress.</li>
+            <li><strong>Erinnerungen</strong> wären als nächster sinnvoller Ausbau möglich.</li>
+            <li><strong>Wochenstatistik</strong> mit Quote und Kettenansicht könnte man auch einbauen.</li>
+          </ul>
+          <div class="note">
+            Aktuell fehlt bewusst kein zentrales Must-have. Die Basis ist vollständig und alltagstauglich.
+          </div>
         </div>
       </div>
     </section>

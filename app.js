@@ -1,16 +1,16 @@
 const ITEMS = {
   morning: [
-    { key: "omega3", name: "Omega-3", meta: "NORSAN · morgens" },
-    { key: "d3k2", name: "Vitamin D3 + K2", meta: "Sunday · morgens" },
-    { key: "q10", name: "Q10", meta: "Sunday · morgens" },
-    { key: "creatin", name: "Creatin", meta: "ESN · morgens / flexibel" },
-    { key: "collagen", name: "Kollagen", meta: "ESN · morgens / flexibel" },
-    { key: "b12folat", name: "B12 + Folat", meta: "Sunday · optional 2–3x/Woche" }
+    { key: "omega3", name: "Omega-3", dose: "2000–3000 mg EPA/DHA", meta: "NORSAN · mit fetthaltiger Mahlzeit" },
+    { key: "d3k2", name: "Vitamin D3 + K2", dose: "2000–4000 IE", meta: "Sunday · mit Mahlzeit" },
+    { key: "q10", name: "Q10", dose: "100–200 mg", meta: "Sunday · mit Fett" },
+    { key: "creatin", name: "Creatin", dose: "5 g täglich", meta: "ESN · morgens / flexibel" },
+    { key: "collagen", name: "Kollagen", dose: "10–15 g", meta: "ESN · ideal mit Vitamin C" },
+    { key: "b12folat", name: "B12 + Folat", dose: "2–3x pro Woche", meta: "Sunday · optional" }
   ],
   evening: [
-    { key: "magnesium", name: "Magnesium", meta: "Sunday · 30–60 min vorher" },
-    { key: "glycin", name: "Glycin", meta: "Sunday · 30–60 min vorher" },
-    { key: "theanin", name: "L-Theanin", meta: "Sunday · optional bei Bedarf" }
+    { key: "magnesium", name: "Magnesium", dose: "200–400 mg", meta: "Sunday · 30–60 min vorher" },
+    { key: "glycin", name: "Glycin", dose: "3–5 g", meta: "Sunday · 30–60 min vorher" },
+    { key: "theanin", name: "L-Theanin", dose: "100–200 mg", meta: "Sunday · nur bei Bedarf" }
   ]
 };
 
@@ -74,11 +74,16 @@ function renderList(container, items, dateStr) {
     name.className = "name";
     name.textContent = item.name;
 
+    const dose = document.createElement("div");
+    dose.className = "dose";
+    dose.textContent = item.dose;
+
     const meta = document.createElement("div");
     meta.className = "meta";
     meta.textContent = item.meta;
 
     label.appendChild(name);
+    label.appendChild(dose);
     label.appendChild(meta);
 
     const check = document.createElement("input");
@@ -156,7 +161,7 @@ function renderCalendar(year, month) {
   });
 
   const firstDay = new Date(year, month, 1);
-  const firstWeekday = (firstDay.getDay() + 6) % 7; // monday=0
+  const firstWeekday = (firstDay.getDay() + 6) % 7;
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   const today = localToday();
 
